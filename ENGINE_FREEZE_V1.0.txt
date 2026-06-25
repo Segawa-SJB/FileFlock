@@ -1,0 +1,35 @@
+ForgePoint Systems
+FileFlock Core Engine v1.0
+
+Freeze Date:
+21 June 2026
+
+Status:
+Frozen and archived
+
+Description:
+FileFlock Core is a high-performance file transfer engine
+designed and developed by ForgePoint Systems.
+Author: Segawa Jordan
+
+Core Features:
+- File transfer
+- Folder transfer
+- Transfer queue
+- Pause / Resume
+- Cancel transfer
+- Resume interrupted transfers
+- Delete incomplete files
+- Overwrite protection
+- Same-file protection
+- Recursive folder copy protection
+- Session logging
+- Transfer history
+- Size verification
+- Streaming SHA-256 verification
+
+Engine Status:
+Stable
+
+Next Phase:
+FileFlock GUI Development

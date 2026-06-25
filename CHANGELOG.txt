@@ -1,0 +1,56 @@
+CHANGELOG
+
+Version 1.0
+21 June 2026
+
+Added:
+- File transfer
+- Folder transfer
+- Queue system
+- Pause and Resume
+- Transfer cancellation
+- Resume interrupted transfers
+- Delete incomplete files
+- Logging system
+- Transfer history
+- Size verification
+- Streaming SHA-256 verification
+- Recursive folder copy protection
+
+Developer:
+Jordan Segawa
+
+Company:
+ForgePoint Systems
+
+[2026-06-22]
+
+FILEFLOCK GUI ALPHA MILESTONE
+
+Features Implemented
+
+* Qt 6.5.3 GUI project created
+* Source file selection dialog
+* Destination folder selection dialog
+* Status label updates
+* Progress bar updates
+* Start Transfer button implemented
+* Successful file transfer through GUI
+* Transfer completion dialog
+* Source and destination path tracking
+
+Bug Fixes
+
+* Fixed Git integration setup
+* Fixed Qt Kit configuration
+* Fixed MinGW compiler detection
+* Fixed project path issues
+* Fixed destination file creation issue
+* Fixed transfer completion handling
+* Fixed GUI transfer workflow
+
+Current Status
+
+FileFlock GUI Alpha successfully performs real file transfers through a graphical interface.
+
+Project State: STABLE ALPHA
