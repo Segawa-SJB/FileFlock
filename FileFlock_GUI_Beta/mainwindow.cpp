@@ -13,12 +13,83 @@
 #include <QUrl>
 #include <QDateTime>
 #include <QElapsedTimer>
+#include <QIcon>
+#include <QPixmap>
 
 MainWindow::MainWindow(QWidget *parent)
     : QMainWindow(parent)
     , ui(new Ui::MainWindow)
 {
     ui->setupUi(this);
+    this->setStyleSheet(
+        "QMainWindow {"
+        "background-color: #F5F7FA;"
+        "}"
+        );
+
+    ui->lblPercent->setStyleSheet(
+        "font-size:48px;"
+        "font-weight:700;"
+        "color:#0F172A;");
+
+    ui->lblTransferState->setStyleSheet(
+        "font-size:16px;"
+        "font-weight:600;"
+        "color:#2563EB;");
+
+
+    ui->lblVersion->setStyleSheet(
+        "color:#64748B;"
+        "font-size:10pt;");
+
+    setWindowIcon(QIcon(":/resources/FileFlock.ico"));
+
+    ui->lblLogo->setPixmap(
+        QPixmap(":/resources/FileFlock.png")
+            .scaled(40,
+                    40,
+                    Qt::KeepAspectRatio,
+                    Qt::SmoothTransformation));
+
+    QString buttonStyle =
+        "QPushButton {"
+        "background-color: #F8FAFC;"
+        "border: 1px solid #CBD5E1;"
+        "border-radius: 8px;"
+        "padding: 8px 14px;"
+        "font-weight: 600;"
+        "color: #0F172A;"
+        "}"
+        "QPushButton:hover {"
+        "background-color: #E0F2FE;"
+        "border: 1px solid #38BDF8;"
+        "}"
+        "QPushButton:pressed {"
+        "background-color: #BAE6FD;"
+        "}";
+
+    ui->btnSource->setStyleSheet(buttonStyle);
+    ui->btnDestination->setStyleSheet(buttonStyle);
+    ui->btnTransfer->setStyleSheet(buttonStyle);
+    ui->btnPause->setStyleSheet(buttonStyle);
+    ui->btnCancel->setStyleSheet(buttonStyle);
+    ui->btnOpenDestination->setStyleSheet(buttonStyle);
+    ui->btnOpenQueue->setStyleSheet(buttonStyle);
+
+    QString progressStyle =
+        "QProgressBar {"
+        "border: 1px solid #CBD5E1;"
+        "border-radius: 6px;"
+        "background-color: #E5E7EB;"
+        "height: 12px;"
+        "text-align: center;"
+        "}"
+        "QProgressBar::chunk {"
+        "background-color: #2563EB;"
+        "border-radius: 6px;"
+        "}";
+
+    ui->progressBar->setStyleSheet(progressStyle);
 
     connect(ui->btnSource, &QPushButton::clicked,
             this, &MainWindow::browseSource);
@@ -146,6 +217,9 @@ void MainWindow::startTransfer()
     ui->lblPercent->setText("0%");
     ui->lblTransferState->setText("Transfer in Progress...");
     ui->lblVerificationStatus->setText("PENDING");
+    ui->lblVerificationStatus->setStyleSheet(
+        "color:#F59E0B;"
+        "font-weight:700;");
     ui->lblVerificationDescription->setText(
         "File will be verified after transfer completes.");
 
@@ -238,6 +312,9 @@ void MainWindow::startTransfer()
 
         ui->lblTransferState->setText("Verifying...");
         ui->lblVerificationStatus->setText("VERIFYING...");
+        ui->lblVerificationStatus->setStyleSheet(
+            "color:#2563EB;"
+            "font-weight:700;");
         ui->lblVerificationDescription->setText(
             "Calculating SHA-256 checksum...");
 
@@ -255,6 +332,9 @@ void MainWindow::startTransfer()
         {
             ui->lblTransferState->setText("Verified Transfer Complete");
             ui->lblVerificationStatus->setText("VERIFIED");
+            ui->lblVerificationStatus->setStyleSheet(
+                "color:#16A34A;"
+                "font-weight:700;");
             ui->lblVerificationDescription->setText(
                 "Source and destination files are identical.");
 
@@ -266,6 +346,9 @@ void MainWindow::startTransfer()
         {
             ui->lblTransferState->setText("Verification Failed");
             ui->lblVerificationStatus->setText("FAILED");
+            ui->lblVerificationStatus->setStyleSheet(
+                "color:#DC2626;"
+                "font-weight:700;");
             ui->lblVerificationDescription->setText(
                 "Integrity verification failed.");
 
@@ -286,36 +369,44 @@ void MainWindow::startTransfer()
 
 void MainWindow::pauseTransfer()
 {
-    QMessageBox::information(this,
-                             "FileFlock",
-                             "Pause will be connected after threaded transfer is added.");
+    QMessageBox::information(
+        this,
+        "FileFlock Beta",
+        "Pause and Resume will be available in FileFlock 1.0.\n\n"
+        "The transfer engine has already been designed to support this feature.");
 }
 
 void MainWindow::cancelTransfer()
 {
-    QMessageBox::information(this,
-                             "FileFlock",
-                             "Cancel will be connected after threaded transfer is added.");
+    QMessageBox::information(
+        this,
+        "FileFlock Beta",
+        "Cancel Transfer will be available in FileFlock 1.0.\n\n"
+        "Current Beta focuses on verified file transfers.");
 }
 
 void MainWindow::openDestination()
 {
     if (destinationPath.isEmpty())
     {
-        QMessageBox::warning(this,
-                             "FileFlock",
-                             "No destination folder selected.");
+        QMessageBox::warning(
+            this,
+            "FileFlock",
+            "No destination folder selected.");
         return;
     }
 
-    QDesktopServices::openUrl(QUrl::fromLocalFile(destinationPath));
+    QDesktopServices::openUrl(
+        QUrl::fromLocalFile(destinationPath));
 }
 
 void MainWindow::openQueue()
 {
-    QMessageBox::information(this,
-                             "FileFlock",
-                             "Queue view will be added in a later Beta build.");
+    QMessageBox::information(
+        this,
+        "FileFlock Beta",
+        "Transfer Queue will be available in FileFlock 1.0.\n\n"
+        "Future versions will support multiple simultaneous transfers.");
 }
 
 MainWindow::~MainWindow()

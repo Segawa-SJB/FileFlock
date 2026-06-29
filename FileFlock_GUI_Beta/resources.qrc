@@ -1,0 +1,6 @@
+<RCC>
+    <qresource prefix="/">
+        <file>resources/FileFlock.ico</file>
+        <file>resources/FileFlock.png</file>
+    </qresource>
+</RCC>
